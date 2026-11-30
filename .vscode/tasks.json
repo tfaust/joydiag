@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build CRT",
+      "type": "shell",
+      "command": "python3 build.py",
+      "windows": { "command": "python build.py" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": {
+        "owner": "64tass",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+):\\s+(warning|error|fatal error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "Run in VICE",
+      "type": "shell",
+      "command": "x64sc -cartcrt joydiag.crt",
+      "dependsOn": "Build CRT",
+      "problemMatcher": []
+    }
+  ]
+}
